@@ -1,0 +1,457 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <title>Help Nearest Person | Jardem</title>
+
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;800&display=swap" rel="stylesheet">
+
+  <style>
+    .container {
+      max-width: 900px;
+      margin: 60px auto;
+      background: #ffffff;
+      padding: 50px;
+      border-radius: 24px;
+      box-shadow: 0 20px 40px rgba(0,0,0,0.05);
+    }
+
+    :root{
+      --bg:#F4FBF7; --card:#fff; --text:#0F172A; --muted:#64748B;
+      --line: rgba(15,23,42,.10);
+      --green:#16A34A; --green2:#22C55E;
+    }
+    *{box-sizing:border-box}
+    body{margin:0;font-family:Montserrat,sans-serif;background:var(--bg);color:var(--text)}
+
+    /* header */
+    .site-header{position:sticky;top:0;z-index:50;backdrop-filter:blur(10px);
+      background:rgba(244,251,247,.85);border-bottom:1px solid var(--line);}
+    .nav-wrap{max-width:1100px;margin:0 auto;padding:14px 20px;
+      display:flex;align-items:center;justify-content:space-between;gap:16px;}
+    .brand{display:flex;align-items:center;gap:12px;text-decoration:none;color:var(--text)}
+    .brand-badge{width:38px;height:38px;border-radius:14px;
+      background:linear-gradient(180deg,var(--green2),var(--green));
+      box-shadow:0 10px 24px rgba(34,197,94,.25);}
+    .brand-name{font-weight:800;letter-spacing:.5px;font-size:18px}
+    .nav-links{display:flex;align-items:center;gap:18px}
+    .nav-links a{text-decoration:none;color:var(--muted);font-weight:600;font-size:14px;
+      padding:8px 10px;border-radius:10px;transition:.15s ease}
+    .nav-links a:hover{color:var(--text);background:rgba(15,23,42,.04)}
+    .header-actions{display:flex;align-items:center;gap:10px}
+
+    .btn{border:1px solid var(--line);background:var(--card);
+      padding:10px 14px;border-radius:999px;font-weight:700;font-size:14px;cursor:pointer;
+      transition:.15s ease;}
+    .btn:hover{transform:translateY(-1px)}
+    .btn-primary{border:none;background:linear-gradient(180deg,var(--green2),var(--green));
+      color:white;box-shadow:0 12px 26px rgba(34,197,94,.25)}
+    .btn-ghost{background:transparent}
+    .btn-ghost:hover{background:rgba(34,197,94,.10)}
+
+    @media (max-width:860px){ .nav-links{display:none;} }
+
+    /* page */
+    .page{max-width:1100px;margin:28px auto;padding:0 20px}
+    .hero{background:var(--card);border:1px solid var(--line);border-radius:24px;
+      padding:22px 22px;box-shadow:0 20px 40px rgba(0,0,0,.05)}
+    .hero h1{margin:0 0 6px;font-size:28px}
+    .hero p{margin:0;color:var(--muted);font-weight:600}
+
+    .list{margin-top:18px;display:grid;gap:14px}
+    .row{background:var(--card);border:1px solid var(--line);border-radius:20px;
+      padding:16px;display:flex;align-items:center;justify-content:space-between;gap:16px}
+    .left{display:flex;align-items:center;gap:14px;min-width:0}
+    .avatar{width:56px;height:56px;border-radius:18px;
+      background:linear-gradient(180deg,rgba(34,197,94,.18),rgba(22,163,74,.12));
+      border:1px solid rgba(34,197,94,.25);
+      display:flex;align-items:center;justify-content:center;font-size:26px}
+    .meta{min-width:0}
+    .name{font-weight:800;font-size:16px;margin:0 0 4px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+    .sub{margin:0;color:var(--muted);font-weight:600;font-size:13px}
+    .note{margin-top:8px;background:rgba(34,197,94,.10);border:1px solid rgba(34,197,94,.18);
+      padding:10px 12px;border-radius:14px;color:#14532D;font-weight:600;font-size:13px}
+    .right{display:flex;align-items:center;gap:10px;flex-shrink:0}
+
+    .empty{margin-top:14px;color:var(--muted);font-weight:700}
+    .error{margin-top:14px;color:#b91c1c;font-weight:800}
+
+
+    .btn-done{
+      background:#E2E8F0 !important;
+      color:#0F172A !important;
+      border:1px solid rgba(15,23,42,.12) !important;
+      box-shadow:none !important;
+      cursor:default !important;
+      transform:none !important;
+    }
+    .row.done{opacity:.75}
+
+  </style>
+</head>
+
+<body>
+
+
+<header class="site-header">
+  <div class="nav-wrap">
+    <a class="brand" href="/index.html">
+      <div class="brand-badge"></div>
+      <div class="brand-name">JARDEM</div>
+    </a>
+
+    <nav class="nav-links">
+      <button class="btn" onclick="window.location.href='/volunteer-main.html?userId=' + encodeURIComponent(new URLSearchParams(location.search).get('userId'))">
+        Main page
+      </button>
+
+      <a href="/blog.html">Blog</a>
+
+      <a href="/ranking.html">Volunteer ranking</a>
+    </nav>
+
+    <div class="header-actions">
+      <button class="btn btn-ghost" onclick="signOut()">Sign out</button>
+      <button class="btn btn-primary" onclick="backToProfile()">Profile</button>
+    </div>
+  </div>
+</header>
+
+
+<main class="page">
+  <section class="hero">
+    <h1>Help the nearest person</h1>
+    <p>Showing recipients in the same district as you.</p>
+  </section>
+
+  <div id="msg"></div>
+  <div class="list" id="list"></div>
+</main>
+
+<script>
+  // ===============================
+  // HELP-NEAREST.JS (FULL WORKING)
+  // - Click "Help" -> opens modal form
+  // - Submit form -> calls POST /api/volunteer/{volunteerId}/help/{recipientId}
+  // - On success -> button becomes ✅ Done (no redirect)
+  // ===============================
+
+  // ---------- small helpers ----------
+  function esc(s){
+    return String(s ?? "").replace(/[&<>"']/g, m => ({
+      "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
+    }[m]));
+  }
+
+  function getVolunteerId(){
+    return new URLSearchParams(location.search).get("volunteerId");
+  }
+
+  // ---------- auth/navigation ----------
+  function signOut(){
+    localStorage.clear();
+    window.location.href = "/index.html";
+  }
+
+  function backToProfile() {
+    const volunteerId = getVolunteerId();
+    if (!volunteerId) {
+      alert("No volunteerId in URL. Please login again.");
+      window.location.href = "/index.html";
+      return;
+    }
+    window.location.href = `/volunteer-profile.html?id=${encodeURIComponent(volunteerId)}`;
+  }
+
+  // expose for inline onclick in HTML
+  window.signOut = signOut;
+  window.backToProfile = backToProfile;
+
+  // ---------- MODAL state ----------
+  let currentRecipientId = null;
+  let currentBtn = null;
+
+  function openHelpModal(recipientId, btn){
+    currentRecipientId = recipientId;
+    currentBtn = btn;
+
+    const modal = document.getElementById("helpModal");
+    const form = document.getElementById("helpForm");
+    const msg = document.getElementById("helpFormMsg");
+    const submitBtn = document.getElementById("helpSubmitBtn");
+
+    if (!modal || !form) {
+      alert("Modal HTML is missing (helpModal/helpForm).");
+      return;
+    }
+
+    form.reset();
+    if (msg) { msg.textContent = ""; msg.style.color = ""; }
+    if (submitBtn) { submitBtn.disabled = false; submitBtn.textContent = "Submit"; }
+
+    modal.style.display = "block";
+  }
+
+  function closeHelpModal(){
+    const modal = document.getElementById("helpModal");
+    if (modal) modal.style.display = "none";
+    currentRecipientId = null;
+    currentBtn = null;
+  }
+
+  // expose for inline onclick
+  window.openHelpModal = openHelpModal;
+  window.closeHelpModal = closeHelpModal;
+
+  // ---------- Load nearest recipients ----------
+  async function loadNearest(){
+    const volunteerId = getVolunteerId();
+    const msgEl = document.getElementById("msg");
+    const list = document.getElementById("list");
+
+    if(!volunteerId){
+      if (msgEl) msgEl.innerHTML = `<div class="error">Missing volunteerId in URL</div>`;
+      return;
+    }
+
+    try{
+      const res = await fetch(`/api/volunteer/${encodeURIComponent(volunteerId)}/nearest`);
+      if(!res.ok){
+        const text = await res.text().catch(() => "");
+        if (msgEl) msgEl.innerHTML = `<div class="error">API error: ${esc(text || res.status)}</div>`;
+        return;
+      }
+
+      const items = await res.json(); // [{userId, fullName, city, district, needsNote}, ...]
+      if(!items || items.length === 0){
+        if (msgEl) msgEl.innerHTML = `<div class="empty">No recipients found in your district yet.</div>`;
+        return;
+      }
+
+      if (msgEl) msgEl.innerHTML = "";
+      if (!list) return;
+
+      list.innerHTML = items.map(it => `
+      <div class="row">
+        <div class="left">
+          <div class="avatar">👤</div>
+          <div class="meta">
+            <p class="name">${esc(it.fullName)}</p>
+            <p class="sub">City: ${esc(it.city)} • District: ${esc(it.district)}</p>
+            <div class="note">Needs: ${esc(it.needsNote)}</div>
+          </div>
+        </div>
+
+        <div class="right">
+          <!-- IMPORTANT: pass "this" so we can change the button -->
+          <button class="btn btn-primary" onclick="openHelpModal(${it.userId}, this)">Help</button>
+        </div>
+      </div>
+    `).join("");
+
+    } catch(e){
+      if (msgEl) msgEl.innerHTML = `<div class="error">Network error: ${esc(e.message)}</div>`;
+    }
+  }
+
+  // ---------- Handle modal form submit ----------
+  function wireHelpForm(){
+    const form = document.getElementById("helpForm");
+    if (!form) return;
+
+    form.addEventListener("submit", async (e) => {
+      e.preventDefault();
+
+      const volunteerId = getVolunteerId();
+      if (!volunteerId) {
+        alert("No volunteerId in URL");
+        return;
+      }
+      if (currentRecipientId == null || !currentBtn) {
+        alert("No recipient selected");
+        return;
+      }
+
+      const msg = document.getElementById("helpFormMsg");
+      const submitBtn = document.getElementById("helpSubmitBtn");
+
+      // read answers
+      const helpType = document.getElementById("helpType")?.value || "";
+      const helpWhen = document.getElementById("helpWhen")?.value || "";
+      const helpComment = (document.getElementById("helpComment")?.value || "").trim();
+      const agree = document.getElementById("helpAgree")?.checked;
+
+      if (!helpType || !helpWhen || !agree) {
+        if (msg) {
+          msg.textContent = "Please choose help type, time, and confirm the checkbox.";
+          msg.style.color = "#b91c1c";
+        } else {
+          alert("Please complete the form.");
+        }
+        return;
+      }
+
+      // UI loading
+      if (submitBtn) {
+        submitBtn.disabled = true;
+        submitBtn.textContent = "Submitting...";
+      }
+      if (msg) {
+        msg.textContent = "Sending confirmation...";
+        msg.style.color = "#64748B";
+      }
+
+      let res;
+      try {
+        // If your backend ignores JSON body, it's okay.
+        res = await fetch(
+                `/api/volunteer/${encodeURIComponent(volunteerId)}/help/${encodeURIComponent(currentRecipientId)}`,
+                {
+                  method: "POST",
+                  headers: { "Content-Type": "application/json" },
+                  body: JSON.stringify({ helpType, helpWhen, helpComment })
+                }
+        );
+      } catch (err) {
+        console.error(err);
+        if (msg) {
+          msg.textContent = "Network error: " + err.message;
+          msg.style.color = "#b91c1c";
+        } else {
+          alert("Network error: " + err.message);
+        }
+        if (submitBtn) {
+          submitBtn.disabled = false;
+          submitBtn.textContent = "Submit";
+        }
+        return;
+      }
+
+      if (!res.ok) {
+        const text = await res.text().catch(() => "");
+        console.error("Backend error:", text);
+        if (msg) {
+          msg.textContent = "Failed: " + (text || res.status);
+          msg.style.color = "#b91c1c";
+        } else {
+          alert("Failed: " + (text || res.status));
+        }
+        if (submitBtn) {
+          submitBtn.disabled = false;
+          submitBtn.textContent = "Submit";
+        }
+        return;
+      }
+
+      // backend may return json, but don't crash if it doesn't
+      const data = await res.json().catch(() => null);
+
+      // ✅ Update button to Done
+      currentBtn.textContent = "✅ Done";
+      currentBtn.classList.remove("btn-primary");
+      currentBtn.classList.add("btn-done");
+      currentBtn.disabled = true;
+
+      // optional fade row
+      const row = currentBtn.closest(".row");
+      if (row) row.classList.add("done");
+
+      if (msg) {
+        msg.textContent = "Confirmed ✅";
+        msg.style.color = "#166534";
+      }
+
+      if (data) {
+        alert(`✅ +100 points! Now: ${data.points} pts, Rank: ${data.rankName}`);
+      }
+
+      // close modal
+      setTimeout(closeHelpModal, 250);
+
+      if (submitBtn) {
+        submitBtn.disabled = false;
+        submitBtn.textContent = "Submit";
+      }
+    });
+  }
+
+  // ---------- init ----------
+  document.addEventListener("DOMContentLoaded", () => {
+    wireHelpForm();
+    loadNearest();
+
+    // close modal when clicking outside card
+    const modal = document.getElementById("helpModal");
+    if (modal) {
+      modal.addEventListener("click", (e) => {
+        if (e.target === modal) closeHelpModal();
+      });
+    }
+  });
+
+</script>
+
+
+
+
+
+<!-- Help confirmation modal -->
+<div id="helpModal" style="display:none; position:fixed; inset:0; background:rgba(15,23,42,.45); z-index:9999; padding:20px;">
+  <div style="max-width:640px; margin:60px auto; background:#fff; border-radius:18px; border:1px solid rgba(15,23,42,.12); padding:18px;">
+    <div style="display:flex; justify-content:space-between; align-items:center; gap:12px;">
+      <div style="font-weight:900; font-size:16px;">Confirm help</div>
+      <button class="btn" type="button" onclick="closeHelpModal()">✕</button>
+    </div>
+
+    <div style="margin-top:10px; color:#64748B; font-weight:600;">
+      Fill this short form to confirm what you will do.
+    </div>
+
+    <form id="helpForm" style="margin-top:14px;">
+      <div style="display:grid; grid-template-columns:1fr 1fr; gap:10px;">
+        <div>
+          <label style="display:block; font-size:12px; font-weight:800; margin:10px 0 6px;">Help type</label>
+          <select id="helpType" required
+                  style="width:100%; padding:12px; border-radius:14px; border:1px solid rgba(15,23,42,.12); font-family:inherit;">
+            <option value="">Choose…</option>
+            <option value="GROCERIES">Groceries</option>
+            <option value="MEDICINE">Medicine</option>
+            <option value="TRANSPORT">Transport</option>
+            <option value="OTHER">Other</option>
+          </select>
+        </div>
+
+        <div>
+          <label style="display:block; font-size:12px; font-weight:800; margin:10px 0 6px;">When will you help?</label>
+          <select id="helpWhen" required
+                  style="width:100%; padding:12px; border-radius:14px; border:1px solid rgba(15,23,42,.12); font-family:inherit;">
+            <option value="">Choose…</option>
+            <option value="NOW">Now</option>
+            <option value="TODAY">Today</option>
+            <option value="TOMORROW">Tomorrow</option>
+          </select>
+        </div>
+      </div>
+
+      <label style="display:block; font-size:12px; font-weight:800; margin:12px 0 6px;">Comment (optional)</label>
+      <input id="helpComment" type="text" maxlength="140" placeholder="Example: I can come after 6 PM"
+             style="width:100%; padding:12px; border-radius:14px; border:1px solid rgba(15,23,42,.12); font-family:inherit;"/>
+
+      <label style="display:flex; gap:10px; align-items:flex-start; margin-top:12px; font-weight:700; color:#334155;">
+        <input id="helpAgree" type="checkbox" required style="margin-top:3px;"/>
+        I confirm I will provide help and I won’t ask for passwords/PIN codes.
+      </label>
+
+      <div style="display:flex; gap:10px; justify-content:flex-end; margin-top:16px;">
+        <button class="btn" type="button" onclick="closeHelpModal()">Cancel</button>
+        <button class="btn btn-primary" type="submit" id="helpSubmitBtn">Submit</button>
+      </div>
+
+      <div id="helpFormMsg" style="margin-top:10px; font-weight:800;"></div>
+    </form>
+  </div>
+</div>
+
+</body>
+</html>

@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>JARDEM — Help faster, help safer</title>
+
+    <!-- Montserrat -->
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+
+    <style>
+        :root{
+            --bg:#f6fbf8;
+            --card:#ffffff;
+            --text:#0f172a;
+            --muted:#4b5563;
+            --line:rgba(15,23,42,0.10);
+
+            --green:#16a34a;
+            --green2:#22c55e;
+            --greenSoft:rgba(34,197,94,0.14);
+
+            --radius:22px;
+            --shadow: 0 22px 60px rgba(2, 6, 23, 0.10);
+        }
+
+        *{box-sizing:border-box;}
+        body{
+            margin:0;
+            font-family: 'Montserrat', system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+            color:var(--text);
+            background:
+                    radial-gradient(900px 520px at 15% 10%, rgba(34,197,94,0.20), transparent 55%),
+                    radial-gradient(800px 460px at 85% 15%, rgba(22,163,74,0.16), transparent 55%),
+                    var(--bg);
+            min-height:100vh;
+        }
+
+        a{color:inherit; text-decoration:none;}
+        .container{max-width:1200px; margin:0 auto; padding:0 22px;}
+
+        /* Header */
+        header{
+            position:sticky; top:0; z-index:10;
+            background: rgba(246,251,248,0.82);
+            backdrop-filter: blur(12px);
+            border-bottom: 1px solid var(--line);
+        }
+        .header-inner{
+            display:flex; align-items:center; justify-content:space-between;
+            padding:18px 0;
+            gap:14px;
+        }
+        .brand{
+            display:flex; align-items:center; gap:12px;
+            font-weight:900; letter-spacing:1.2px;
+            font-size:20px;
+        }
+        .mark{
+            width:42px; height:42px; border-radius:16px;
+            background: linear-gradient(135deg, var(--green2), var(--green));
+            box-shadow: 0 12px 30px rgba(34,197,94,0.30);
+        }
+
+        nav{display:flex; align-items:center; gap:10px; flex-wrap:wrap;}
+        .navlink{
+            font-size:15px;
+            color:var(--muted);
+            padding:10px 12px;
+            border-radius:14px;
+            font-weight:500;
+        }
+        .navlink:hover{background: rgba(2,6,23,0.04); color:var(--text);}
+
+        .btn{
+            display:inline-flex; align-items:center; justify-content:center;
+            padding:12px 18px;
+            border-radius:16px;
+            border: 1px solid var(--line);
+            background: var(--card);
+            font-weight:600;
+            font-size:15px;
+            cursor:pointer;
+            transition: 0.18s ease;
+        }
+        .btn:hover{transform: translateY(-1px); box-shadow: 0 14px 30px rgba(2,6,23,0.10);}
+        .btn-primary{
+            border:none;
+            color:white;
+            background: linear-gradient(135deg, var(--green2), var(--green));
+        }
+
+        /* Hero */
+        main{padding:90px 0 90px;}
+        .hero{
+            display:grid;
+            grid-template-columns: 1fr;
+            gap:28px;
+        }
+        @media (max-width: 960px){
+            .hero{grid-template-columns:1fr;}
+        }
+
+        .hero-card{
+            background: var(--card);
+            border:1px solid var(--line);
+            border-radius: var(--radius);
+            box-shadow: var(--shadow);
+            padding:56px 64px;   /* MORE SPACE */
+            position:relative;
+            overflow:hidden;
+        }
+
+        .hero-card:before{
+            content:"";
+            position:absolute;
+            width:420px; height:420px;
+            border-radius:50%;
+            right:-200px; top:-210px;
+            background: rgba(34,197,94,0.12);
+        }
+        .hero-card:after{
+            content:"";
+            position:absolute;
+            width:340px; height:340px;
+            border-radius:50%;
+            left:-190px; bottom:-210px;
+            background: rgba(22,163,74,0.10);
+        }
+        .hero-content{position:relative; z-index:2;}
+
+        .info-grid{
+            display:grid;
+            grid-template-columns: 1fr 1fr;
+            gap:26px;
+            margin-top:28px;
+        }
+
+        /* Mobile friendly */
+        @media (max-width: 900px){
+            .info-grid{
+                grid-template-columns: 1fr;
+            }
+        }
+
+
+
+        .pill{
+            display:inline-flex; align-items:center; gap:10px;
+            background: var(--greenSoft);
+            border: 1px solid rgba(34,197,94,0.32);
+            color: #0f3d1e;
+            padding:10px 16px;
+            border-radius:999px;
+            font-size:14px;
+            font-weight:600;
+        }
+
+        h1{
+            margin:22px 0 12px;
+            font-size: clamp(44px, 6vw, 72px);
+            line-height: 1.02;
+            letter-spacing: -0.8px;
+            font-weight:900;
+        }
+        .sub{
+            margin:0;
+            color:var(--muted);
+            font-size:18px;
+            max-width: 64ch;
+            line-height:1.6;
+            font-weight:500;
+        }
+        .cta{
+            display:flex; gap:14px; flex-wrap:wrap;
+            margin-top:26px;
+        }
+        .mini{
+            margin-top:18px;
+            color: rgba(75,85,99,0.85);
+            font-size:14px;
+        }
+
+        /* Side */
+        .side{
+            background: rgba(255,255,255,0.78);
+            border:1px solid var(--line);
+            border-radius: var(--radius);
+            padding:34px;
+        }
+
+        .side h3{
+            margin:0 0 12px;
+            font-size:16px;
+            font-weight:700;
+            letter-spacing:0.3px;
+        }
+        ul{
+            margin:0;
+            padding-left:18px;
+            color:var(--muted);
+            line-height:1.6;
+            font-size:15px;
+        }
+        .divider{
+            height:1px;
+            background: var(--line);
+            margin:18px 0;
+        }
+
+        footer{
+            padding: 0 0 22px;
+            color: rgba(75,85,99,0.75);
+            font-size: 14px;
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    <div class="container header-inner">
+        <a class="brand" href="index.html">
+            <span class="mark"></span>
+            <span>JARDEM</span>
+        </a>
+
+        <nav>
+            <a class="navlink" href="#about">About</a>
+            <a class="navlink" href="#how">How it works</a>
+            <a href="choose-role.html" class="btn">Sign in</a>
+            <a href="choose-role.html" class="btn btn-primary">Sign up</a>
+
+        </nav>
+    </div>
+</header>
+
+<main class="container" id="about">
+    <section class="hero">
+        <div class="hero-card">
+            <div class="hero-content">
+                <span class="pill">Fast help • Nearby matching • Safer support</span>
+
+                <h1>
+                    Help, when it matters most.
+                </h1>
+
+                <p class="sub">
+                    <b>Jardem</b> is a single platform connecting volunteers and people in need.
+                    Request help, get matched nearby, and respond faster — without fear of scams.
+                </p>
+
+                <div class="cta">
+                    <a href="choose-role.html" class="btn btn-primary">Get started</a>
+
+                    <a class="btn" href="#how">Learn more</a>
+                </div>
+
+                <div class="mini">
+                    Choose your role next: <b>Volunteer</b> or <b>Person in need</b>.
+                </div>
+            </div>
+        </div>
+
+        <div class="info-grid" id="how">
+
+            <aside class="side">
+                <h3>Why Jardem</h3>
+                <ul>
+                    <li>No unified platform for fast help</li>
+                    <li>Low trust and fear of fraud</li>
+                    <li>Time loss = lost help</li>
+                </ul>
+            </aside>
+
+            <aside class="side">
+                <h3>Core features</h3>
+                <ul>
+                    <li>Location-based matching</li>
+                    <li>Quick volunteer response</li>
+                    <li>Ranking & motivation</li>
+                    <li>Trust system (next stage)</li>
+                </ul>
+            </aside>
+
+        </div>
+    </section>
+</main>
+
+<footer class="container">
+    © <span id="year"></span> Jardem
+</footer>
+
+<script>
+    document.getElementById("year").textContent = new Date().getFullYear();
+</script>
+
+</body>
+</html>

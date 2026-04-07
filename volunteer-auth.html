@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8"/>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <title>JARDEM — Volunteer</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+
+    <style>
+        :root{
+            --bg:#f6fbf8; --card:#fff; --text:#0f172a; --muted:#4b5563;
+            --line:rgba(15,23,42,0.12);
+            --green:#16a34a; --green2:#22c55e;
+            --radius:22px; --shadow:0 22px 60px rgba(2,6,23,.10);
+        }
+        *{box-sizing:border-box;}
+        body{
+            margin:0; font-family:Montserrat,system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;
+            color:var(--text);
+            background:
+                    radial-gradient(900px 520px at 15% 10%, rgba(34,197,94,0.20), transparent 55%),
+                    radial-gradient(800px 460px at 85% 15%, rgba(22,163,74,0.16), transparent 55%),
+                    var(--bg);
+            min-height:100vh;
+        }
+        a{color:inherit;text-decoration:none;}
+        .container{max-width:1100px;margin:0 auto;padding:0 22px;}
+        header{
+            position:sticky;top:0;z-index:10;
+            background:rgba(246,251,248,0.82);
+            backdrop-filter:blur(12px);
+            border-bottom:1px solid var(--line);
+        }
+        .header-inner{display:flex;align-items:center;justify-content:space-between;padding:18px 0;}
+        .brand{display:flex;align-items:center;gap:12px;font-weight:900;letter-spacing:1.2px;font-size:20px;}
+        .mark{width:42px;height:42px;border-radius:16px;background:linear-gradient(135deg,var(--green2),var(--green));box-shadow:0 12px 30px rgba(34,197,94,.30);}
+        .nav{display:flex;gap:10px;align-items:center;}
+        .btn{
+            border:1px solid var(--line);
+            background:#fff;
+            padding:10px 14px;border-radius:14px;font-weight:700;font-size:14px;
+        }
+        .btn-primary{
+            border:none;
+            background:linear-gradient(135deg,var(--green2),var(--green));
+            color:#fff;
+        }
+        main{padding:60px 0 80px;}
+        .title{font-size:38px;font-weight:900;margin:0 0 10px;}
+        .subtitle{color:var(--muted);margin:0 0 22px;max-width:70ch;}
+        .grid{display:grid;grid-template-columns:1fr 1fr;gap:18px;}
+        @media (max-width:900px){.grid{grid-template-columns:1fr;}}
+        .card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);padding:28px;}
+        h2{margin:0 0 14px;font-size:20px;font-weight:900;}
+        label{display:block;font-size:12px;font-weight:800;margin:12px 0 6px;color:#0f3d1e;}
+        input{
+            width:100%;padding:12px 12px;border-radius:14px;border:1px solid var(--line);
+            font-family:inherit;font-size:14px;outline:none;
+        }
+        input:focus{border-color:rgba(34,197,94,0.6);}
+        .row{display:grid;grid-template-columns:1fr 1fr;gap:12px;}
+        @media (max-width:520px){.row{grid-template-columns:1fr;}}
+        .actions{display:flex;gap:10px;align-items:center;margin-top:16px;flex-wrap:wrap;}
+        .msg{margin-top:12px;font-size:13px;color:var(--muted);}
+        .error{color:#b91c1c;font-weight:700;}
+        .ok{color:#166534;font-weight:700;}
+    </style>
+</head>
+<body>
+
+<header>
+    <div class="container header-inner">
+        <a class="brand" href="index.html"><span class="mark"></span><span>JARDEM</span></a>
+        <div class="nav">
+            <a class="btn" href="choose-role.html">Back</a>
+            <a class="btn btn-primary" href="index.html">Home</a>
+        </div>
+    </div>
+</header>
+
+<main class="container">
+    <h1 class="title">Volunteer</h1>
+    <p class="subtitle">Sign in if you already have an account, or sign up to start helping people nearby.</p>
+
+    <div class="grid">
+        <!-- SIGN IN -->
+        <section class="card">
+            <h2>Sign in</h2>
+
+            <label>Email</label>
+            <input id="loginEmail" type="email" placeholder="volunteer@gmail.com" />
+
+            <label>Password</label>
+            <input id="loginPassword" type="password" placeholder="••••••••" />
+
+            <div class="actions">
+                <button class="btn btn-primary" onclick="login()">Sign in</button>
+            </div>
+
+            <div id="loginMsg" class="msg"></div>
+        </section>
+
+        <!-- SIGN UP -->
+        <section class="card">
+            <h2>Sign up</h2>
+
+            <label>Full name</label>
+            <input id="regName" type="text" placeholder="Your name" />
+
+            <div class="row">
+                <div>
+                    <label>Email</label>
+                    <input id="regEmail" type="email" placeholder="email@gmail.com" />
+                </div>
+                <div>
+                    <label>City</label>
+                    <input id="regCity" type="text" placeholder="Almaty" />
+                </div>
+                <div>
+                    <label for="district">District</label>
+                    <input id="district" name="district" type="text" placeholder="e.g. Bostandyk" required>
+                </div>
+            </div>
+
+            <label>Password</label>
+            <input id="regPassword" type="password" placeholder="Min 8 characters" />
+
+            <div class="actions">
+                <button class="btn btn-primary" onclick="registerVolunteer()">Create account</button>
+            </div>
+
+            <div id="regMsg" class="msg"></div>
+        </section>
+    </div>
+</main>
+<script src="/js/volunteer-auth.js"></script>
+
+
+<script>
+
+    async function login(){
+        const email = document.getElementById("loginEmail").value.trim();
+        const password = document.getElementById("loginPassword").value;
+
+        const msg = document.getElementById("loginMsg");
+        msg.textContent = "Signing in...";
+        msg.className = "msg";
+
+        try{
+            const res = await fetch("/api/auth/login", {
+                method: "POST",
+                headers: {"Content-Type":"application/json"},
+                body: JSON.stringify({ email, password })
+            });
+
+            const data = await res.json().catch(() => null);
+
+            if(!res.ok || !data){
+                msg.textContent = "Invalid email or password.";
+                msg.className = "msg error";
+                return;
+            }
+
+            // ✅ backend must return: { userId, role }
+            // role should be "VOLUNTEER" or "RECIPIENT"
+            const role = String(data.role || "").toUpperCase();
+
+            if(role === "VOLUNTEER"){
+                window.location.href = `/volunteer-profile.html?userId=${encodeURIComponent(data.userId)}`;
+                return;
+            }
+
+            if(role === "RECIPIENT"){
+                window.location.href = `/recipient-profile.html?userId=${encodeURIComponent(data.userId)}`;
+                return;
+            }
+
+            // fallback if role isn't returned yet:
+            msg.textContent = "Login succeeded, but role is missing in response. Add 'role' to /api/auth/login JSON.";
+            msg.className = "msg error";
+
+        }catch(e){
+            msg.textContent = "Network/server error. Try again.";
+            msg.className = "msg error";
+        }
+    }
+    window.login = login; // important if you're using onclick="login()"
+
+
+    async function registerVolunteer() {
+        const fullName = document.getElementById("regName").value.trim();
+        const email = document.getElementById("regEmail").value.trim();
+        const city = document.getElementById("regCity").value.trim();
+        const district = document.getElementById("district").value.trim();
+        const password = document.getElementById("regPassword").value;
+
+        const msg = document.getElementById("regMsg");
+        msg.textContent = "Creating account...";
+        msg.className = "msg";
+
+        try {
+            const res = await fetch("/api/auth/register/volunteer", {
+                method: "POST",
+                headers: {"Content-Type":"application/json"},
+                body: JSON.stringify({ fullName, email, city, password, district })
+            });
+
+            const text = await res.text(); // backend returns plain strings on errors
+            if (!res.ok) {
+                msg.textContent = (text === "EMAIL_ALREADY_EXISTS")
+                    ? "This email is already used."
+                    : `Sign up failed: ${text}`;
+                msg.className = "msg error";
+                return;
+            }
+
+            const data = JSON.parse(text); // ok response is JSON
+            msg.textContent = "Account created ✅ Redirecting...";
+            msg.className = "msg ok";
+            window.location.href = `volunteer-profile.html?userId=${data.userId}`;
+        } catch (e) {
+            msg.textContent = "Network/server error. Try again.";
+            msg.className = "msg error";
+        }
+    }
+
+</script>
+
+
+</body>
+</html>

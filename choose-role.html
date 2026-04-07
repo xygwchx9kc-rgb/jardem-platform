@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8"/>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <title>JARDEM — Choose your role</title>
+
+    <!-- Montserrat -->
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+
+    <style>
+        :root{
+            --bg:#f6fbf8;
+            --card:#ffffff;
+            --text:#0f172a;
+            --muted:#475569;
+            --line:rgba(15,23,42,0.12);
+            --green:#16a34a;
+            --green2:#22c55e;
+            --radius:22px;
+            --shadow:0 22px 60px rgba(2,6,23,.10);
+        }
+
+        *{box-sizing:border-box;}
+
+        body{
+            margin:0;
+            min-height:100vh;
+            font-family:Montserrat,system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;
+            color:var(--text);
+            background:
+                    radial-gradient(900px 520px at 15% 10%, rgba(34,197,94,0.20), transparent 55%),
+                    radial-gradient(800px 460px at 85% 15%, rgba(22,163,74,0.16), transparent 55%),
+                    var(--bg);
+            display:flex;
+            flex-direction:column;
+        }
+
+        a{text-decoration:none;color:inherit;}
+
+        /* Header */
+        header{
+            background:rgba(246,251,248,0.85);
+            backdrop-filter:blur(12px);
+            border-bottom:1px solid var(--line);
+        }
+        .header-inner{
+            max-width:1100px;
+            margin:0 auto;
+            padding:18px 22px;
+            display:flex;
+            justify-content:space-between;
+            align-items:center;
+        }
+        .brand{
+            display:flex;
+            align-items:center;
+            gap:12px;
+            font-weight:900;
+            letter-spacing:1.2px;
+            font-size:20px;
+        }
+        .logo{
+            width:42px;
+            height:42px;
+            border-radius:16px;
+            background:linear-gradient(135deg,var(--green2),var(--green));
+            box-shadow:0 12px 30px rgba(34,197,94,.30);
+        }
+        .btn{
+            padding:10px 16px;
+            border-radius:14px;
+            border:1px solid var(--line);
+            background:#fff;
+            font-weight:700;
+            font-size:14px;
+        }
+
+        /* Main */
+        main{
+            flex:1;
+            display:flex;
+            align-items:center;
+            justify-content:center;
+            padding:40px 22px 80px;
+        }
+
+        .wrapper{
+            max-width:900px;
+            width:100%;
+            text-align:center;
+        }
+
+        h1{
+            font-size:42px;
+            font-weight:900;
+            margin:0 0 12px;
+        }
+
+        .subtitle{
+            font-size:16px;
+            color:var(--muted);
+            margin-bottom:40px;
+        }
+
+        .cards{
+            display:grid;
+            grid-template-columns:1fr 1fr;
+            gap:22px;
+        }
+
+        @media (max-width:800px){
+            .cards{grid-template-columns:1fr;}
+            h1{font-size:34px;}
+        }
+
+        .card{
+            background:var(--card);
+            border:1px solid var(--line);
+            border-radius:var(--radius);
+            padding:34px 28px;
+            box-shadow:var(--shadow);
+            transition:transform .2s ease, box-shadow .2s ease;
+        }
+
+        .card:hover{
+            transform:translateY(-4px);
+            box-shadow:0 28px 70px rgba(2,6,23,.14);
+        }
+
+        .icon{
+            width:64px;
+            height:64px;
+            margin:0 auto 18px;
+            border-radius:22px;
+            background:linear-gradient(135deg,var(--green2),var(--green));
+            display:flex;
+            align-items:center;
+            justify-content:center;
+            font-size:28px;
+            color:#fff;
+            box-shadow:0 14px 34px rgba(34,197,94,.35);
+        }
+
+        h2{
+            font-size:22px;
+            font-weight:900;
+            margin:0 0 8px;
+        }
+
+        .card p{
+            color:var(--muted);
+            font-size:14px;
+            margin:0 0 22px;
+        }
+
+        .card .btn{
+            display:inline-block;
+            border:none;
+            background:linear-gradient(135deg,var(--green2),var(--green));
+            color:#fff;
+            padding:12px 20px;
+            font-size:15px;
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    <div class="header-inner">
+        <a href="index.html" class="brand">
+            <div class="logo"></div>
+            JARDEM
+        </a>
+        <a href="index.html" class="btn">Back</a>
+    </div>
+</header>
+
+<main>
+    <div class="wrapper">
+        <h1>Choose your role</h1>
+        <p class="subtitle">
+            Jardem connects people who need help with those who are ready to help.
+            Tell us who you are.
+        </p>
+
+        <div class="cards">
+            <!-- Volunteer -->
+            <a href="volunteer-auth.html" class="card">
+                <div class="icon">🤍</div>
+                <h2>Volunteer</h2>
+                <p>
+                    I want to help people nearby, respond to requests, and earn trust points.
+                </p>
+                <span class="btn">Continue as volunteer</span>
+            </a>
+
+            <!-- Recipient -->
+            <a href="recipient-auth.html" class="card">
+                <div class="icon">🫶</div>
+                <h2>Person in need</h2>
+                <p>
+                    I need help and want to safely request support from verified volunteers.
+                </p>
+                <span class="btn">I need help</span>
+            </a>
+        </div>
+    </div>
+</main>
+
+</body>
+</html>

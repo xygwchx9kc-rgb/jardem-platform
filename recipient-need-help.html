@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1"/>
+    <title>Need Help | Jardem</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;800&display=swap" rel="stylesheet">
+
+    <style>
+        :root{
+            --bg:#F4FBF7; --card:#fff; --text:#0F172A; --muted:#64748B;
+            --line: rgba(15,23,42,.10);
+            --green:#16A34A; --green2:#22C55E;
+            --shadow: 0 20px 40px rgba(0,0,0,.05);
+            --warn:#b91c1c;
+            --radius:24px;
+        }
+        *{box-sizing:border-box}
+        body{margin:0;font-family:Montserrat,sans-serif;background:var(--bg);color:var(--text)}
+        a{color:inherit;text-decoration:none}
+
+        /* header */
+        .site-header{
+            position:sticky; top:0; z-index:50;
+            backdrop-filter:blur(10px);
+            background:rgba(244,251,247,.85);
+            border-bottom:1px solid var(--line);
+        }
+        .nav-wrap{
+            max-width:1100px; margin:0 auto; padding:14px 20px;
+            display:flex; align-items:center; justify-content:space-between; gap:16px;
+        }
+        .brand{display:flex;align-items:center;gap:12px;text-decoration:none;color:var(--text)}
+        .brand-badge{
+            width:38px;height:38px;border-radius:14px;
+            background:linear-gradient(180deg,var(--green2),var(--green));
+            box-shadow:0 10px 24px rgba(34,197,94,.25);
+        }
+        .brand-name{font-weight:800;letter-spacing:.5px;font-size:18px}
+        .nav-links{display:flex;align-items:center;gap:18px}
+        .nav-links a{
+            text-decoration:none;color:var(--muted);font-weight:600;font-size:14px;
+            padding:8px 10px;border-radius:10px;transition:.15s ease
+        }
+        .nav-links a:hover{color:var(--text);background:rgba(15,23,42,.04)}
+        .header-actions{display:flex;align-items:center;gap:10px}
+
+        .btn{
+            border:1px solid var(--line); background:var(--card);
+            padding:10px 14px; border-radius:999px;
+            font-weight:700; font-size:14px; cursor:pointer;
+            transition:.15s ease;
+        }
+        .btn:hover{transform:translateY(-1px)}
+        .btn-primary{
+            border:none; color:white;
+            background:linear-gradient(180deg,var(--green2),var(--green));
+            box-shadow:0 12px 26px rgba(34,197,94,.25);
+        }
+        .btn-ghost{background:transparent}
+        .btn-ghost:hover{background:rgba(34,197,94,.10)}
+        @media (max-width:860px){ .nav-links{display:none;} }
+
+        /* page */
+        .page{max-width:1100px;margin:28px auto;padding:0 20px}
+        .hero{
+            background:var(--card);
+            border:1px solid var(--line);
+            border-radius:var(--radius);
+            padding:22px;
+            box-shadow:var(--shadow);
+            display:flex;
+            align-items:flex-start;
+            justify-content:space-between;
+            gap:16px;
+            flex-wrap:wrap;
+        }
+        .hero h1{margin:0 0 6px;font-size:28px}
+        .hero p{margin:0;color:var(--muted);font-weight:600;max-width:80ch}
+
+        .grid{
+            margin-top:16px;
+            display:grid;
+            grid-template-columns: 1.2fr .8fr;
+            gap:14px;
+        }
+        @media (max-width:900px){ .grid{grid-template-columns:1fr;} }
+
+        .card{
+            background:var(--card);
+            border:1px solid var(--line);
+            border-radius:20px;
+            padding:18px;
+            box-shadow:var(--shadow);
+        }
+
+        .section-title{
+            margin:0 0 10px;
+            font-size:16px;
+            font-weight:800;
+        }
+        .muted{color:var(--muted);font-weight:600;margin:0}
+
+        .big-number{
+            font-size:26px;
+            font-weight:900;
+            letter-spacing:.5px;
+            margin:6px 0 12px;
+        }
+
+        .pill-row{display:flex;flex-wrap:wrap;gap:10px;margin-top:10px}
+        .pill{
+            display:inline-flex; align-items:center; gap:10px;
+            padding:10px 12px;
+            border-radius:999px;
+            border:1px solid var(--line);
+            background:rgba(15,23,42,.02);
+            font-weight:800;
+            cursor:pointer;
+            transition:.15s ease;
+        }
+        .pill:hover{transform:translateY(-1px)}
+        .pill .icon{font-size:18px}
+
+        .warn{
+            border:1px solid rgba(185,28,28,.18);
+            background:rgba(185,28,28,.06);
+            border-radius:18px;
+            padding:14px;
+        }
+        .warn strong{color:var(--warn)}
+        ul{margin:10px 0 0 18px;color:var(--muted);font-weight:600}
+        li{margin:6px 0}
+
+        .mini{
+            display:flex; align-items:center; justify-content:space-between;
+            border:1px solid var(--line);
+            border-radius:16px;
+            padding:12px 12px;
+            background:rgba(34,197,94,.06);
+            margin-top:10px;
+            gap:12px;
+        }
+        .mini b{font-weight:900}
+        .mini span{color:var(--muted);font-weight:700}
+    </style>
+</head>
+
+<body>
+<header class="site-header">
+    <div class="nav-wrap">
+        <a class="brand" href="/index.html">
+            <div class="brand-badge"></div>
+            <div class="brand-name">JARDEM</div>
+        </a>
+
+        <nav class="nav-links">
+            <a href="/recipient-main.html.html">Main page</a>
+            <a href="/ranking.html">Volunteer ranking</a>
+        </nav>
+
+        <div class="header-actions">
+            <button class="btn btn-ghost" type="button" onclick="goBack()">Back</button>
+            <button class="btn" type="button" onclick="signOut()">Sign out</button>
+        </div>
+    </div>
+</header>
+
+<main class="page">
+    <section class="hero">
+        <div>
+            <h1>Need help?</h1>
+            <p>
+                If you have an urgent request, contact our support line.
+                We’ll tell you what to do next and help you connect with volunteers.
+            </p>
+        </div>
+
+        <div class="header-actions">
+            <button class="btn btn-primary" type="button" onclick="copyNumber()">Copy number</button>
+        </div>
+    </section>
+
+    <section class="grid">
+        <!-- LEFT -->
+        <div class="card">
+            <h2 class="section-title">Call center</h2>
+            <p class="muted">Call us and describe your situation.</p>
+
+            <!-- CHANGE THESE CONTACTS -->
+            <div class="big-number" id="callCenterNumber">+7 (777) 777-77-77</div>
+
+            <div class="pill-row">
+                <a class="pill" id="callBtn" href="tel:+77777777777">
+                    <span class="icon">📞</span>
+                    <span>Call now</span>
+                </a>
+
+                <a class="pill" id="waBtn" href="https://wa.me/77777777777" target="_blank" rel="noopener">
+                    <span class="icon">💬</span>
+                    <span>WhatsApp</span>
+                </a>
+
+                <a class="pill" id="tgBtn" href="https://t.me/jardem_support" target="_blank" rel="noopener">
+                    <span class="icon">✈️</span>
+                    <span>Telegram</span>
+                </a>
+            </div>
+
+            <div class="mini">
+                <div>
+                    <b>Working hours</b><br/>
+                    <span>Daily · 09:00 – 21:00</span>
+                </div>
+                <div style="font-weight:900;color:#166534;">Online</div>
+            </div>
+
+            <div style="height:12px"></div>
+
+            <div class="warn">
+                <strong>Emergency?</strong> If someone’s life is in danger or you need urgent medical help,
+                call <strong>112</strong> (or your local emergency number) immediately.
+            </div>
+        </div>
+
+        <!-- RIGHT -->
+        <div class="card">
+            <h2 class="section-title">Before you call</h2>
+            <p class="muted">Prepare this information so we can help faster:</p>
+            <ul>
+                <li>Your full name</li>
+                <li>Your city + district</li>
+                <li>Exact address (or nearest landmark)</li>
+                <li>What you need (food, medicine, transport, etc.)</li>
+                <li>Preferred contact (phone/WhatsApp)</li>
+            </ul>
+
+            <div style="height:14px"></div>
+
+            <h2 class="section-title">Safety tips</h2>
+            <ul>
+                <li>Do not share bank card PIN/passwords.</li>
+                <li>Meet volunteers in public places if possible.</li>
+                <li>Ask for the volunteer name before meeting.</li>
+            </ul>
+        </div>
+    </section>
+</main>
+
+<script>
+    // OPTIONAL: pass userId through the URL so "Back" goes to the right profile
+    function getUserId(){
+        return new URLSearchParams(location.search).get("userId");
+    }
+
+    function goBack(){
+        const userId = getUserId();
+        if(userId){
+            window.location.href = `/recipient-profile.html?userId=${encodeURIComponent(userId)}`;
+        }else{
+            window.location.href = `/index.html`;
+        }
+    }
+
+    function signOut(){
+        localStorage.clear();
+        window.location.href = "/index.html";
+    }
+
+    function copyNumber(){
+        const numberText = document.getElementById("callCenterNumber").textContent.trim();
+        navigator.clipboard?.writeText(numberText).then(() => {
+            alert("✅ Number copied: " + numberText);
+        }).catch(() => {
+            alert("Copy not supported on this browser. Number: " + numberText);
+        });
+    }
+</script>
+</body>
+</html>

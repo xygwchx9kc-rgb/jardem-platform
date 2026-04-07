@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1"/>
+    <title>Jardem | Main (Volunteer)</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;800&display=swap" rel="stylesheet">
+
+    <style>
+        :root{
+            --bg:#F4FBF7; --card:#fff; --text:#0F172A; --muted:#64748B;
+            --line: rgba(15,23,42,.10);
+            --green:#16A34A; --green2:#22C55E;
+            --shadow: 0 20px 40px rgba(0,0,0,.05);
+            --radius:24px;
+        }
+        *{box-sizing:border-box}
+        body{margin:0;font-family:Montserrat,sans-serif;background:var(--bg);color:var(--text)}
+        a{color:inherit;text-decoration:none}
+
+        /* header */
+        .site-header{
+            position:sticky; top:0; z-index:50;
+            backdrop-filter:blur(10px);
+            background:rgba(244,251,247,.85);
+            border-bottom:1px solid var(--line);
+        }
+        .nav-wrap{
+            max-width:1100px; margin:0 auto; padding:14px 20px;
+            display:flex; align-items:center; justify-content:space-between; gap:16px;
+        }
+        .brand{display:flex;align-items:center;gap:12px;text-decoration:none;color:var(--text)}
+        .brand-badge{
+            width:38px;height:38px;border-radius:14px;
+            background:linear-gradient(180deg,var(--green2),var(--green));
+            box-shadow:0 10px 24px rgba(34,197,94,.25);
+        }
+        .brand-name{font-weight:800;letter-spacing:.5px;font-size:18px}
+        .nav-links{display:flex;align-items:center;gap:18px}
+        .nav-links a{
+            text-decoration:none;color:var(--muted);font-weight:600;font-size:14px;
+            padding:8px 10px;border-radius:10px;transition:.15s ease
+        }
+        .nav-links a:hover{color:var(--text);background:rgba(15,23,42,.04)}
+        .header-actions{display:flex;align-items:center;gap:10px}
+
+        .btn{
+            border:1px solid var(--line); background:var(--card);
+            padding:10px 14px; border-radius:999px;
+            font-weight:700; font-size:14px; cursor:pointer;
+            transition:.15s ease;
+        }
+        .btn:hover{transform:translateY(-1px)}
+        .btn-primary{
+            border:none; color:white;
+            background:linear-gradient(180deg,var(--green2),var(--green));
+            box-shadow:0 12px 26px rgba(34,197,94,.25);
+        }
+        .btn-ghost{background:transparent}
+        .btn-ghost:hover{background:rgba(34,197,94,.10)}
+        @media (max-width:860px){ .nav-links{display:none;} }
+
+        /* page */
+        .page{max-width:1100px;margin:28px auto;padding:0 20px}
+        .hero{
+            background:var(--card);
+            border:1px solid var(--line);
+            border-radius:var(--radius);
+            padding:22px;
+            box-shadow:var(--shadow);
+            display:flex;align-items:flex-start;justify-content:space-between;gap:16px;
+            flex-wrap:wrap;
+        }
+        .hero h1{margin:0 0 6px;font-size:28px}
+        .hero p{margin:0;color:var(--muted);font-weight:600;max-width:80ch}
+
+        .grid{
+            margin-top:16px;
+            display:grid;
+            grid-template-columns:1fr 1fr;
+            gap:14px;
+        }
+        @media (max-width:900px){ .grid{grid-template-columns:1fr;} }
+
+        .card{
+            background:var(--card);
+            border:1px solid var(--line);
+            border-radius:20px;
+            padding:18px;
+            box-shadow:var(--shadow);
+        }
+        .card h2{margin:0 0 10px;font-size:16px;font-weight:800}
+        .muted{color:var(--muted);font-weight:600;margin:0}
+
+        .tiles{
+            margin-top:12px;
+            display:grid;
+            grid-template-columns:1fr 1fr;
+            gap:10px;
+        }
+        @media (max-width:520px){ .tiles{grid-template-columns:1fr;} }
+
+        .tile{
+            border:1px solid var(--line);
+            border-radius:18px;
+            padding:14px;
+            background:rgba(34,197,94,.06);
+            display:flex; gap:12px; align-items:flex-start;
+        }
+        .icon{
+            width:42px;height:42px;border-radius:16px;
+            background:linear-gradient(180deg,rgba(34,197,94,.20),rgba(22,163,74,.12));
+            border:1px solid rgba(34,197,94,.25);
+            display:flex;align-items:center;justify-content:center;
+            font-size:20px; flex-shrink:0;
+        }
+        .tile b{display:block;font-weight:900;margin-bottom:4px}
+        .tile p{margin:0;color:var(--muted);font-weight:600;font-size:13px;line-height:1.35}
+
+        .row-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}
+        .pill{
+            display:inline-flex; align-items:center; gap:8px;
+            padding:10px 12px;
+            border-radius:999px;
+            border:1px solid var(--line);
+            background:rgba(15,23,42,.02);
+            font-weight:800;
+            cursor:pointer;
+            transition:.15s ease;
+        }
+        .pill:hover{transform:translateY(-1px)}
+
+        .kv{
+            margin-top:12px;
+            border:1px solid var(--line);
+            border-radius:18px;
+            padding:14px;
+            background:rgba(34,197,94,.06);
+        }
+        .kv .k{font-weight:900;margin-bottom:6px}
+        .kv .v{font-weight:800;color:var(--muted)}
+        code{font-family:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,monospace;font-weight:800}
+    </style>
+</head>
+
+<body>
+<header class="site-header">
+    <div class="nav-wrap">
+        <a class="brand" href="javascript:void(0)" onclick="goVolunteerMain()">
+            <div class="brand-badge"></div>
+            <div class="brand-name">JARDEM</div>
+        </a>
+
+        <nav class="nav-links">
+            <a href="javascript:void(0)" onclick="goVolunteerMain()">Main page</a>
+            <a href="javascript:void(0)" onclick="goHelpNearest()">Help nearest</a>
+            <a href="/ranking.html">Volunteer ranking</a>
+        </nav>
+
+        <div class="header-actions">
+            <button class="btn btn-primary" type="button" onclick="goHelpNearest()">Help nearest</button>
+            <button class="btn" type="button" onclick="goProfile()">My profile</button>
+            <button class="btn btn-ghost" type="button" onclick="signOut()">Sign out</button>
+        </div>
+    </div>
+</header>
+
+<main class="page">
+    <section class="hero">
+        <div>
+            <h1>Volunteer main page</h1>
+            <p>
+                Welcome! Start by helping the nearest recipient in your district.
+                Your points and rank increase after each completed help.
+            </p>
+        </div>
+        <div class="header-actions">
+            <button class="btn btn-primary" type="button" onclick="goHelpNearest()">Start helping</button>
+        </div>
+    </section>
+
+    <section class="grid">
+        <div class="card">
+            <h2>Quick actions</h2>
+            <p class="muted">Everything you need as a volunteer.</p>
+
+            <div class="tiles">
+                <div class="tile">
+                    <div class="icon">📍</div>
+                    <div>
+                        <b>Help nearest</b>
+                        <p>See recipients in your district and mark help as done.</p>
+                    </div>
+                </div>
+
+                <div class="tile">
+                    <div class="icon">🧾</div>
+                    <div>
+                        <b>My profile</b>
+                        <p>Check your city and district (used to find recipients).</p>
+                    </div>
+                </div>
+
+                <div class="tile">
+                    <div class="icon">🏅</div>
+                    <div>
+                        <b>Ranking</b>
+                        <p>See top volunteers and progress of the community.</p>
+                    </div>
+                </div>
+
+                <div class="tile">
+                    <div class="icon">✅</div>
+                    <div>
+                        <b>Tips</b>
+                        <p>Be safe: don’t ask for passwords, keep communication polite.</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="row-actions">
+                <button class="pill" type="button" onclick="goHelpNearest()">📍 Help nearest</button>
+                <button class="pill" type="button" onclick="goProfile()">🧾 Open profile</button>
+                <button class="pill" type="button" onclick="window.location.href='/ranking.html'">🏅 Ranking</button>
+            </div>
+        </div>
+
+        <div class="card">
+            <h2>Your context</h2>
+            <p class="muted">This page keeps your ID using <code>?userId=</code> or <code>?volunteerId=</code>.</p>
+
+            <div class="kv">
+                <div class="k">Volunteer ID</div>
+                <div class="v" id="vid">—</div>
+            </div>
+
+            <div class="kv">
+                <div class="k">Tip</div>
+                <div class="v">
+                    If “Help nearest” shows nothing, check your district in the profile.
+                </div>
+            </div>
+
+            <div class="row-actions">
+                <button class="btn btn-primary" type="button" onclick="goHelpNearest()">Go to help</button>
+            </div>
+        </div>
+    </section>
+</main>
+
+<script>
+    function getVolunteerId(){
+        const qs = new URLSearchParams(location.search);
+        return qs.get("userId") || qs.get("volunteerId");
+    }
+
+    function goVolunteerMain(){
+        const id = getVolunteerId();
+        window.location.href = id
+            ? `/volunteer-main.html?userId=${encodeURIComponent(id)}`
+            : `/index.html`;
+    }
+
+    function goProfile(){
+        const id = getVolunteerId();
+        if(!id){
+            alert("Missing userId in URL");
+            return;
+        }
+        window.location.href = `/volunteer-profile.html?userId=${encodeURIComponent(id)}`;
+    }
+
+    function goHelpNearest(){
+        const id = getVolunteerId();
+        if(!id){
+            alert("Missing userId in URL");
+            return;
+        }
+        // your help-nearest page expects volunteerId
+        window.location.href = `/help-nearest.html?volunteerId=${encodeURIComponent(id)}`;
+    }
+
+    function signOut(){
+        localStorage.clear();
+        window.location.href = `/index.html`;
+    }
+
+    document.addEventListener("DOMContentLoaded", () => {
+        const id = getVolunteerId();
+        document.getElementById("vid").textContent = id ? id : "Missing ID (open with ?userId=...)";
+    });
+</script>
+</body>
+</html>
